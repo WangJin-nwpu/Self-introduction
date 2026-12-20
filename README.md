@@ -19,7 +19,7 @@
 - 纯静态 HTML + CSS + 原生 JavaScript，无构建步骤。
 - 页面入口 `index.html`，个人样式 `styles.css`，交互 `script.js`。
 - 支持响应式、深浅主题、键盘可访问性、`prefers-reduced-motion`。
-- 论文配图、Open Graph 封面为个人项目自制示意图；头像与公司标志来自王进提供的个人简历。
+- 论文配图、Open Graph 封面为个人项目自制示意图；首屏与 Meet me 头像来自王进提供的新照片（首屏保留上半身与笔记本电脑，裁去裤子以下部分），公司标志来自其个人简历。
 
 ## 来源与致谢
 
