@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wangjin-nwpu.github.io/Self-introduction/sitemap.xml
