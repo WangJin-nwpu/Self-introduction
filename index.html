@@ -173,8 +173,8 @@
       <section class="work-scene" data-seconds="10" hidden>
         <h2>让 Agent 在真实业务中进化</h2>
         <ul class="intro-work">
-          <li><h3>京东物流 · 智能客服 Agent</h3><p>推动单 Agent Loop 架构与 Meta-Harness 自进化，设计 HSA-SFT → General OPD → HSA-RL 三阶段后训练 Pipeline。</p></li>
-          <li><h3>Shopee · 智能购物 Agent</h3><p>构建 Tool-use-Centric 的单 Agent ReAct 框架，结合 RFT 与 Agentic RL，提升长链路购物任务的决策与执行能力。</p></li>
+          <li><h3><a class="experience-title-link" href="experience/jd-logistics.html">京东物流 · 智能客服 Agent <span class="experience-title-arrow" aria-hidden="true">↗</span></a></h3><p>推动单 Agent Loop 架构与 Meta-Harness 自进化，设计 HSA-SFT → General OPD → HSA-RL 三阶段后训练 Pipeline。</p></li>
+          <li><h3><a class="experience-title-link" href="experience/shopee.html">Shopee · 智能购物 Agent <span class="experience-title-arrow" aria-hidden="true">↗</span></a></h3><p>构建 Tool-use-Centric 的单 Agent ReAct 框架，结合 RFT 与 Agentic RL，提升长链路购物任务的决策与执行能力。</p></li>
         </ul>
       </section>
       <section class="work-scene" data-seconds="10" hidden>
@@ -271,12 +271,12 @@
     <section class="page-section experience-section" id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
       <ol class="experience-list">
-        <li class="experience-item" id="exp-jd">
+        <li class="experience-item" id="exp-jd" data-detail-href="experience/jd-logistics.html">
           <img class="experience-logo" src="assets/jd.png" width="58" height="58" alt="京东物流标志">
           <div class="experience-body">
             <div class="experience-header">
               <div>
-                <h3>京东物流 · 智能客服 Agent</h3>
+                <h3><a class="experience-title-link" href="experience/jd-logistics.html">京东物流 · 智能客服 Agent <span class="experience-title-arrow" aria-hidden="true">↗</span></a></h3>
                 <p class="experience-team">变色龙业务部 · 智能对话算法组</p>
               </div>
               <span class="experience-date">2026.06 — 2026.12</span>
@@ -288,76 +288,16 @@
               <span class="exp-metric"><b>−1.8%</b> 转人工率 · vs 主子 Agent</span>
               <span class="exp-metric"><b>−1.02%</b> 转人工率 · HSA-RL A3B vs 3.8-Flash</span>
             </div>
-            <details class="exp-details">
-              <summary><span>核心工作与离线评测结果</span><span class="details-hint"><span class="hint-closed">展开查看</span><span class="hint-open">收起</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-              <div class="details-body">
-                <ol class="work-list">
-                  <li>
-                    <span class="work-num" aria-hidden="true">01</span>
-                    <div>
-                      <h4>Harness 架构设计</h4>
-                      <p>推动物流智能客服 Agent 从主子 Agent 架构向单 Agent Loop 架构演进。将咨询、查询、催派送、售后、挽回及服务变更封装为 <strong>6 个业务 Skill</strong>，配套 <strong>64 个业务工具</strong>，实现 Skill 渐进式加载与上下文管理压缩。支持 Agent 结合用户诉求、会话上下文与工具反馈自主决策、动态切换 Skill，提升多意图处理与自主纠错能力，同时支持业务能力的灵活扩展与迭代。</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="work-num" aria-hidden="true">02</span>
-                    <div>
-                      <h4>Meta-Harness 自进化 <span class="self-tag">自研</span></h4>
-                      <p>提出业务规则与优化策略的双层自进化机制。内层 <strong>Rule Optimizer</strong> 基于 ReAct 架构，根据线上 Bad Case 自主编排诊断、改写等原子工具，迭代优化 Skill 与 System Prompt；外层 <strong>Meta Optimizer</strong> 通过分析内层执行轨迹与评测结果，针对性调整 Rule Optimizer 的工具调度策略、规则改写方法及评估参数。将优化器本身纳入优化目标，在模型权重不变的情况下实现 Skill 与 System Prompt 的持续进化。</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="work-num" aria-hidden="true">03</span>
-                    <div>
-                      <h4>Harness-Aware Training</h4>
-                      <p>以 <span class="tech">Qwen3.6-35B-A3B</span> 为 Base 模型，针对模型对固定 Harness 配置过拟合的问题，提出 <strong>HSA</strong>（Harness State Augmentation），设计 HSA-SFT、General OPD、HSA-RL 三阶段后训练 Pipeline。</p>
-                      <ul class="work-sub">
-                        <li><strong>HSA-SFT</strong>：基于线上轨迹数据，随机扰动 Skill、Tool 及 System Prompt。采用 Sampling-based SFT，结合 OPSD 思想，由 A3B 在特权信息（Qwen3.8-Flash 参考答案）引导下生成思维链与答案，通过多轮分块重采样及无特权信息下的自评分，逐步构建更贴近自身生成分布的训练样本，在保留模型原生能力的基础上，提升对动态业务规则的适应能力。</li>
-                        <li><strong>General OPD</strong>：以 Base 模型为教师、HSA-SFT 模型为学生，基于通用指令数据进行 OPD，恢复模型的通用指令遵循能力。</li>
-                        <li><strong>HSA-RL</strong>：在动态 Harness 仿真环境中开展多轮强化学习，基于 GRPO，结合 GDPO 奖励归一化与 GSPO 序列级重要性采样。分别计算各轮工具调用与最终回复的 Advantage，围绕回复准确性、执行有效性、工具调用合理性及 Skill 选择合理性构建四维奖励，提升模型在动态 Harness 下的多轮决策与执行能力。</li>
-                      </ul>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="work-num" aria-hidden="true">04</span>
-                    <div>
-                      <h4>Jev 幻觉检测</h4>
-                      <p>针对物流客服场景微调 <span class="tech">StarLux-decision-9B</span>，结合会话上下文、物流数据及业务规则，对 Agent 回复开展 6 项幻觉校验，将未通过校验的回复回流给模型，二次生成高质量回复。</p>
-                    </div>
-                  </li>
-                </ol>
-                <div class="score-panel">
-                  <div class="score-head">
-                    <h4>离线评测结果</h4>
-                    <p>T1 / T2 为零分率（越低越好）· T3 为严格通过率（IFBench）</p>
-                  </div>
-                  <div class="table-scroll">
-                    <table class="score-table">
-                      <thead>
-                        <tr><th scope="col">训练阶段</th><th scope="col">T1 零分率</th><th scope="col">T2 零分率</th><th scope="col">T3 严格通过率</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><th scope="row">Base</th><td>27.99%</td><td>31.60%</td><td>66.00%</td></tr>
-                        <tr><th scope="row">HSA-SFT</th><td>8.12%</td><td>9.40%</td><td>64.20%</td></tr>
-                        <tr><th scope="row">General OPD</th><td>8.63%</td><td>9.10%</td><td>65.90%</td></tr>
-                        <tr class="is-final"><th scope="row">HSA-RL</th><td>4.24%</td><td>5.80%</td><td>65.80%</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p class="score-swipe-hint">左右滑动表格，可查看完整评测指标 →</p>
-                  <p class="score-note">评测集：T1 物流客服问答、T2 Harness 适应性、T3 IFBench；采用 3 模型投票的 LLM-Rubric-Judge。指标口径依据项目资料整理。</p>
-                </div>
-              </div>
-            </details>
+            <a class="experience-more" href="experience/jd-logistics.html"><span>查看完整经历</span><span class="experience-more-meta">技术细节 · 评测结果 · 项目图集</span><span class="experience-more-arrow" aria-hidden="true">→</span></a>
           </div>
         </li>
 
-        <li class="experience-item" id="exp-shopee">
+        <li class="experience-item" id="exp-shopee" data-detail-href="experience/shopee.html">
           <img class="experience-logo" src="assets/shopee.png" width="58" height="58" alt="Shopee 标志">
           <div class="experience-body">
             <div class="experience-header">
               <div>
-                <h3>Shopee · 智能购物 Agent</h3>
+                <h3><a class="experience-title-link" href="experience/shopee.html">Shopee · 智能购物 Agent <span class="experience-title-arrow" aria-hidden="true">↗</span></a></h3>
                 <p class="experience-team">Compass 大模型应用算法组</p>
               </div>
               <span class="experience-date">2025.12 — 2026.05</span>
@@ -369,35 +309,7 @@
               <span class="exp-metric"><b>70%</b> 线上放量</span>
               <span class="exp-metric"><b>+1.6%</b> IPV · 商品详情页浏览量</span>
             </div>
-            <details class="exp-details">
-              <summary><span>核心工作</span><span class="details-hint"><span class="hint-closed">展开查看</span><span class="hint-open">收起</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-              <div class="details-body">
-                <ol class="work-list">
-                  <li>
-                    <span class="work-num" aria-hidden="true">01</span>
-                    <div>
-                      <h4>Tool-use-Centric Agent 架构设计</h4>
-                      <p>针对复杂购物任务需求动态变化、执行路径不固定等特点，设计多轮 Tool-use-Centric 的单 Agent ReAct 框架。相比传统 Workflow 框架，支持模型基于上下文自主规划、动态选择工具并调整执行路径，提升复杂任务的灵活性与泛化能力。</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="work-num" aria-hidden="true">02</span>
-                    <div>
-                      <h4>RFT 变体算法微调 <span class="self-tag">Rejection Fine-Tuning</span></h4>
-                      <p>基于 <span class="tech">Compass-V3-27B</span>（自研模型）自主 Rollout 生成多轮购物交互轨迹，通过变体 RFT 算法利用强模型对筛选后的正确轨迹进行定向精修，优化回复质量、工具调用及推理链。在保留 Base 模型原生能力的基础上，提升模型复杂购物任务的整体完成质量。</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="work-num" aria-hidden="true">03</span>
-                    <div>
-                      <h4>Agentic RL</h4>
-                      <p>针对多轮购物任务中长链路工具调用及奖励归因困难的问题，基于模拟购物环境开展强化学习训练。结合 <strong>GRPO</strong> 与 <strong>RFPO</strong>（Rubric-Based Fine-grained Policy Optimization，自研），利用 GRPO 计算轨迹级组内相对优势，通过 Rubric Grader 对工具调用及结果利用进行片段级评价，进一步细化至 Token-level Advantage，实现全局任务反馈与局部行为反馈的联合优化。同时结合 Soft-to-Strict 两阶段奖励机制与难样本增强策略，逐步提高任务奖励标准，提升复杂购物任务的决策与执行能力。</p>
-                      <p class="exp-result-note">评测：基于 600 条真实用户 Query 构建评测集，经过 SFT 与 RL 训练，Pass@1 由 70.53% 提升至 88.23%；线上放量至 70%，商品详情页浏览量（IPV）较原线上模型提升 1.6%。</p>
-                    </div>
-                  </li>
-                </ol>
-              </div>
-            </details>
+            <a class="experience-more" href="experience/shopee.html"><span>查看完整经历</span><span class="experience-more-meta">技术细节 · 评测结果 · 更多材料</span><span class="experience-more-arrow" aria-hidden="true">→</span></a>
           </div>
         </li>
       </ol>
@@ -411,7 +323,15 @@
       <p class="project-motto">把研究做成系统，也把系统带到真实业务里。</p>
       <ul id="project-list">
         <li>
-          <a href="#exp-jd">
+          <a href="experience/platform.html">
+            <span>物流客服 Agent 仿真平台</span>
+            <small><img src="assets/jd.png" width="20" height="20" alt="">JD Logistics · Interactive Demo</small>
+            <span class="stars">Demo</span>
+            <span class="external" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="experience/jd-logistics.html">
             <span>京东物流智能客服 Agent</span>
             <small><img src="assets/jd.png" width="20" height="20" alt="">京东物流 · 智能对话算法组</small>
             <span class="stars">60% 放量</span>
@@ -419,7 +339,7 @@
           </a>
         </li>
         <li>
-          <a href="#exp-shopee">
+          <a href="experience/shopee.html">
             <span>Shopee 智能购物 Agent</span>
             <small><img src="assets/shopee.png" width="20" height="20" alt="">Shopee · Compass 大模型应用算法组</small>
             <span class="stars">88.23% Pass@1</span>

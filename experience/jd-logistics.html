@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>京东物流 · 智能客服 Agent — 王进的经历</title>
+  <meta name="description" content="王进在京东物流的实习经历：面向物流智能客服的单 Agent Loop Harness、Meta-Harness 自进化、Harness-Aware Training 与 Jev 幻觉检测。">
+  <meta name="author" content="王进 · Jin Wang">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://wangjin-nwpu.github.io/Self-introduction/experience/jd-logistics.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="京东物流 · 智能客服 Agent — 王进的经历">
+  <meta property="og:description" content="从单 Agent Loop 架构、Meta-Harness 自进化到 Harness-Aware Training 的完整经历。">
+  <meta property="og:image" content="https://wangjin-nwpu.github.io/Self-introduction/assets/og-cover.png">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try { d.dataset.theme = localStorage.getItem('wj-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+      catch (e) { d.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/academic-glass.css">
+  <link rel="stylesheet" href="detail.css">
+  <script defer src="../assets/ascii-ocean.js"></script>
+  <script defer src="detail.js"></script>
+</head>
+<body class="detail-body">
+  <a class="skip-link" href="#case-content">跳到正文</a>
+  <canvas id="whale-water" aria-hidden="true"></canvas>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <header class="glass-header">
+    <a class="glass-monogram" href="../index.html" aria-label="王进 · 返回主页">
+      <svg class="logo-glyph" viewBox="0 0 48 48" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4.5 19.5c6.5-10 13 10 19.5 0s13-10 19.5 0"/>
+          <path d="M4.5 27.5c6.5-10 13 10 19.5 0s13-10 19.5 0" opacity=".62"/>
+          <path d="M4.5 35.5c6.5-10 13 10 19.5 0s13-10 19.5 0" opacity=".32"/>
+        </g>
+        <circle cx="37" cy="11.5" r="2.5" fill="#ff9f6d"/>
+      </svg>
+    </a>
+    <nav class="glass-nav" aria-label="主页导航">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#research-heading">Research</a>
+      <a href="../index.html#experience" aria-current="location">Experience</a>
+      <a href="../index.html#projects-heading">Projects</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="切换深浅主题" aria-pressed="false">
+      <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    </button>
+  </header>
+
+  <main class="detail-page" id="case-content">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#experience">Experience</a><span class="sep">/</span><span aria-current="page">京东物流</span>
+    </nav>
+
+    <header class="case-hero">
+      <p class="case-kicker"><span>Experience</span><span class="dot"></span><span>JD Logistics</span><span class="dot"></span><span>2026.06 — 2026.12</span></p>
+      <div class="case-title-row">
+        <span class="case-logo-box"><img src="../assets/jd.png" width="62" height="62" alt="京东物流标志"></span>
+        <div>
+          <h1><span class="nowrap">京东物流</span> <span class="nowrap">智能客服 Agent</span></h1>
+          <p class="case-subtitle">面向动态业务规则的 Harness 自进化与后训练</p>
+        </div>
+      </div>
+      <p class="case-lede">在京东物流变色龙业务部 · 智能对话算法组，参与新一代物流客服 Agent 的架构演进、训练与离线评测。核心围绕一个问题：<strong>当业务规则和执行环境持续变化，如何让 Agent 与它的 Harness 一起进化？</strong></p>
+      <ul class="case-tags" aria-label="研究方向">
+        <li class="case-tag">单 Agent Loop</li>
+        <li class="case-tag">Meta-Harness 自进化</li>
+        <li class="case-tag">Harness-Aware Training</li>
+        <li class="case-tag">强化学习</li>
+        <li class="case-tag">后训练</li>
+      </ul>
+      <div class="case-stats" aria-label="项目结果">
+        <div class="case-stat"><strong>60<small>%</small></strong><p><b>Agent Loop 线上放量</b><br>线上业务流量覆盖</p></div>
+        <div class="case-stat"><strong>−1.8<small>%</small></strong><p><b>转人工率降低</b><br>单 Agent Loop 较主子 Agent 架构，降低约 1.8%</p></div>
+        <div class="case-stat"><strong>−1.02<small>%</small></strong><p><b>转人工率再降低</b><br>经 HSA-RL 训练的 A3B 较 3.8-Flash，再降约 1.02%</p></div>
+      </div>
+    </header>
+
+    <section class="case-section" id="background" aria-labelledby="jd-background-title">
+      <div class="case-section-head"><span class="case-num">01</span><h2 id="jd-background-title">背景与目标</h2></div>
+      <div class="case-prose">
+        <p>物流客服面对的业务规则和执行环境会持续变化：规则会更新，工具会增加，用户的一条消息里也可能包含多个意图。如果模型只在固定的 Harness（System Prompt、Skill、Tool 的一种组合）上训练，就容易过拟合当前配置；一旦配置变化，模型就需要重新适配。</p>
+        <p>我的工作围绕两个层面展开：一方面让 <strong>Harness 自身</strong>能够根据线上 Bad Case 与评测结果持续优化；另一方面通过 <strong>Harness-Aware Training</strong>，让基座模型学会适应动态的 Skill、Tool 和 System Prompt，而不是记住某一个固定配置。</p>
+      </div>
+      <blockquote class="case-pull"><small>Core question</small>在模型权重不变时，让 Skill 与 System Prompt 持续进化；在模型权重更新后，让模型适应持续变化的 Harness。</blockquote>
+    </section>
+
+    <section class="case-section" id="work" aria-labelledby="jd-work-title">
+      <div class="case-section-head"><span class="case-num">02</span><h2 id="jd-work-title">我做了什么</h2></div>
+      <div class="work-cards">
+        <article class="work-card">
+          <div class="work-card-head"><span class="work-card-num">01</span><h3>Harness 架构设计：从主子 Agent 到单 Agent Loop</h3></div>
+          <p>推动物流智能客服 Agent 从主子 Agent 架构向 <strong>单 Agent Loop</strong> 架构演进，将咨询、查询、催派送、售后、挽回及服务变更封装为 <strong>6 个业务 Skill</strong>，配套 <strong>64 个业务工具</strong>。</p>
+          <ul>
+            <li><strong>自主决策：</strong>Agent 结合用户诉求、会话上下文与工具反馈，自主规划并动态切换 Skill。</li>
+            <li><strong>上下文管理：</strong>实现 Skill 渐进式加载与上下文管理压缩，支持多意图处理与自主纠错。</li>
+            <li><strong>灵活扩展：</strong>支持业务能力的灵活扩展与迭代。</li>
+          </ul>
+        </article>
+
+        <article class="work-card">
+          <div class="work-card-head"><span class="work-card-num">02</span><h3>Meta-Harness 自进化</h3><span class="self-tag">自研</span></div>
+          <p>提出业务规则与优化策略的双层自进化机制，在模型权重不变的情况下持续进化 Harness：</p>
+          <ul>
+            <li><strong>内层 · Rule Optimizer：</strong>基于 ReAct 架构，根据线上 Bad Case 自主编排诊断、改写等原子工具，迭代优化 Skill 与 System Prompt。</li>
+            <li><strong>外层 · Meta Optimizer：</strong>分析内层执行轨迹与评测结果，针对性调整 Rule Optimizer 的工具调度策略、规则改写方法及评估参数。</li>
+            <li><strong>优化目标：</strong>将优化器本身也纳入优化目标，形成规则与优化策略的双层自进化闭环。</li>
+          </ul>
+        </article>
+
+        <article class="work-card">
+          <div class="work-card-head"><span class="work-card-num">03</span><h3>Harness-Aware Training</h3></div>
+          <p>以 <span class="tech">Qwen3.6-35B-A3B</span> 为 Base 模型，针对模型对固定 Harness 配置过拟合的问题，提出 <strong>HSA</strong>（Harness State Augmentation），设计 HSA-SFT → General OPD → HSA-RL 三阶段后训练 Pipeline。</p>
+          <div class="pipeline" aria-label="三阶段后训练 Pipeline">
+            <div class="pipeline-step">
+              <small>STAGE 01</small>
+              <h4>HSA-SFT</h4>
+              <p>随机扰动 Skill、Tool 及 System Prompt，基于线上轨迹做 Sampling-based SFT；结合 OPSD 思想，由 A3B 在特权信息（Qwen3.8-Flash 参考答案）引导下生成思维链与答案，通过多轮分块重采样与无特权信息下的自评分，逐步构建更贴近自身生成分布的样本。</p>
+            </div>
+            <div class="pipeline-step">
+              <small>STAGE 02</small>
+              <h4>General OPD</h4>
+              <p>以 Base 模型为教师、HSA-SFT 模型为学生，基于通用指令数据进行 OPD，恢复模型的通用指令遵循能力。</p>
+            </div>
+            <div class="pipeline-step">
+              <small>STAGE 03</small>
+              <h4>HSA-RL</h4>
+              <p>在动态 Harness 仿真环境中开展多轮强化学习：基于 GRPO，结合 GDPO 奖励归一化与 GSPO 序列级重要性采样；分别计算各轮工具调用与最终回复的 Advantage，提升动态 Harness 下的多轮决策与执行能力。</p>
+            </div>
+          </div>
+          <p style="margin-top:12px"><strong>四维奖励：</strong>回复准确性 · 执行有效性 · 工具调用合理性 · Skill 选择合理性。</p>
+        </article>
+
+        <article class="work-card">
+          <div class="work-card-head"><span class="work-card-num">04</span><h3>Jev 幻觉检测</h3></div>
+          <p>针对物流客服场景微调 <span class="tech">StarLux-decision-9B</span>，结合会话上下文、物流数据及业务规则，对 Agent 回复开展 <strong>6 项幻觉校验</strong>。将未通过校验的回复回流给模型，二次生成高质量回复。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section" id="results" aria-labelledby="jd-results-title">
+      <div class="case-section-head"><span class="case-num">03</span><h2 id="jd-results-title">离线评测与结果</h2></div>
+      <p class="case-section-intro">构建物流客服问答评测集（T1）、Harness 适应性评测集（T2）及 IFBench 评测集（T3），采用 3 模型投票的 LLM-Rubric-Judge。T1 / T2 指标为零分率（越低越好），T3 为严格通过率。</p>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th scope="col">训练阶段</th><th scope="col">T1 零分率</th><th scope="col">T2 零分率</th><th scope="col">T3 严格通过率</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Base</th><td>27.99%</td><td>31.60%</td><td>66.00%</td></tr>
+            <tr><th scope="row">HSA-SFT</th><td>8.12%</td><td>9.40%</td><td>64.20%</td></tr>
+            <tr><th scope="row">General OPD</th><td>8.63%</td><td>9.10%</td><td>65.90%</td></tr>
+            <tr class="is-final"><th scope="row">HSA-RL</th><td>4.24%</td><td>5.80%</td><td>65.80%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="case-swipe-hint">左右滑动表格，可查看完整评测指标 →</p>
+      <p class="case-note">从 Base 到 HSA-RL，T1 / T2 零分率分别由 27.99% / 31.60% 降至 4.24% / 5.80%；T3 严格通过率维持在约 65.8%–66.0%。评测口径依据项目资料整理。</p>
+    </section>
+
+    <section class="case-section" id="platform" aria-labelledby="jd-platform-title">
+      <div class="case-section-head"><span class="case-num">04</span><h2 id="jd-platform-title">配套演示平台</h2></div>
+      <div class="platform-callout">
+        <div>
+          <p class="case-kicker"><span>Interactive Demo</span><span class="dot"></span><span>Agent Runtime</span></p>
+          <h3>物流客服 Agent 仿真平台</h3>
+          <p>我把这段经历背后的 Agent 运行时做成了一套可交互的仿真平台：<strong>真实运单轨迹 + 工具映射 + 可观测的 Agent Loop</strong>。它复刻了原始 system prompt、5 个 Skill 和 64 个工具，内置 5 个预置运单场景，可以逐步查看模型思考、工具调用、工具返回、运行指标和质检结果。</p>
+          <ul class="platform-points">
+            <li>5 个预置运单场景</li>
+            <li>5 个 Skill · 64 个工具</li>
+            <li>工具轨迹 / 上下文 / 指标 / 质检</li>
+            <li>本地运行 · 零 npm 依赖</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn-pill btn-pill--primary" href="platform.html">查看平台介绍 <span aria-hidden="true">→</span></a>
+            <a class="btn-pill" href="http://127.0.0.1:8765/" target="_blank" rel="noopener noreferrer">打开本机 Demo <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="case-note">本机 Demo 需要先启动 Platform 服务；公网访客请从平台介绍页查看运行方式与部署说明。</p>
+        </div>
+        <a class="platform-thumb" href="platform.html" aria-label="查看物流客服 Agent 仿真平台介绍">
+          <img src="../assets/experience/platform-overview.png" width="1680" height="1050" alt="物流客服 Agent 仿真平台主界面截图" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <section class="case-section" id="gallery" aria-labelledby="jd-gallery-title">
+      <div class="case-section-head"><span class="case-num">05</span><h2 id="jd-gallery-title">图片与材料</h2></div>
+      <p class="case-section-intro">以下为配套仿真平台的界面截图；已避开手机号、地址等个人字段。以后新的项目图片、训练曲线和补充材料可以继续添加在这里。</p>
+      <!-- 新增图片：复制下面任意一个 figure.shot，替换图片路径、data-full 与说明文字。 -->
+      <div class="shot-grid">
+        <figure class="shot">
+          <button class="shot-open" type="button" data-lightbox data-full="../assets/experience/platform-overview.png" data-caption="物流客服 Agent 仿真平台 · 场景欢迎页与主界面">
+            <img src="../assets/experience/platform-overview.png" width="1680" height="1050" alt="物流客服 Agent 仿真平台主界面" loading="lazy">
+          </button>
+          <figcaption><strong>平台主界面</strong>仿真场景欢迎页：5 个预置运单与快捷问题，右侧实时显示工具轨迹。</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="shot-open" type="button" data-lightbox data-full="../assets/experience/platform-metrics.png" data-caption="物流客服 Agent 仿真平台 · 运行指标与缓存命中">
+            <img src="../assets/experience/platform-metrics.png" width="1680" height="1050" alt="仿真平台运行指标面板" loading="lazy">
+          </button>
+          <figcaption><strong>可观测性 · 运行指标</strong>每轮对话的 Token、缓存命中、逐次模型调用明细与在线工具调用数。</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="shot-open" type="button" data-lightbox data-full="../assets/experience/platform-prompts.png" data-caption="物流客服 Agent 仿真平台 · 预置运单与示例问题">
+            <img src="../assets/experience/platform-prompts.png" width="1680" height="1050" alt="仿真平台预置运单与示例问题" loading="lazy">
+          </button>
+          <figcaption><strong>多场景入口</strong>已签收、派送中、运输中、已揽收、拦截中五个场景与可点击的示例提问。</figcaption>
+        </figure>
+      </div>
+      <p class="album-note">图集持续更新中 · 后续会补充更多界面、训练过程与评测图表。</p>
+    </section>
+
+    <nav class="case-nav" aria-label="更多经历">
+      <a href="../index.html#experience"><small>Back</small><strong>← 返回全部实习经历</strong></a>
+      <a class="next" href="shopee.html"><small>Next experience →</small><strong>Shopee · 智能购物 Agent</strong></a>
+    </nav>
+
+    <footer class="detail-footer">
+      <span>© 2026 王进 · Jin Wang · 最近更新：2026.12</span>
+      <span>界面风格参考 <a href="https://github.com/w-r-s/w-r-s.github.io" target="_blank" rel="noopener noreferrer">w-r-s/w-r-s.github.io</a></span>
+    </footer>
+  </main>
+
+  <button id="backToTop" type="button" aria-label="回到顶部" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <dialog id="lightbox" class="lightbox" aria-label="图片预览">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span class="lightbox-caption"></span>
+        <div class="lightbox-actions">
+          <button type="button" data-lb-action="prev" aria-label="上一张">←</button>
+          <span class="lightbox-count" aria-live="polite"></span>
+          <button type="button" data-lb-action="next" aria-label="下一张">→</button>
+          <button type="button" data-lb-action="close" aria-label="关闭图片预览">×</button>
+        </div>
+      </div>
+      <div class="lightbox-figure"><img alt=""></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -136,12 +136,15 @@
     });
   }
 
-  /* Project links to an experience open its details before scrolling there. */
-  Array.prototype.forEach.call(document.querySelectorAll('#project-list a[href^="#exp-"]'), function (link) {
-    link.addEventListener('click', function () {
-      var target = document.querySelector(link.hash);
-      var details = target ? target.querySelector('details') : null;
-      if (details) details.open = true;
+  /* Make the whole experience row clickable while keeping its title link and
+     other controls keyboard-accessible. Clicks on links or text selections
+     keep their native behavior. */
+  Array.prototype.forEach.call(document.querySelectorAll('.experience-item[data-detail-href]'), function (item) {
+    item.addEventListener('click', function (event) {
+      if (event.target.closest('a, button, summary, input, select, textarea, label')) return;
+      var selection = window.getSelection ? String(window.getSelection()) : '';
+      if (selection.length) return;
+      window.location.href = item.getAttribute('data-detail-href');
     });
   });
 
