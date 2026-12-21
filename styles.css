@@ -52,7 +52,14 @@ body { text-rendering: optimizeLegibility; }
 
 .profile { margin-bottom: 38px; }
 
+.portrait-frame {
+  width: 198px;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
 .portrait-frame > img {
+  width: 100%;
   aspect-ratio: 720 / 974;
   height: auto;
   object-fit: contain;
@@ -68,9 +75,10 @@ body { text-rendering: optimizeLegibility; }
   position: relative;
   inset: auto;
   box-sizing: border-box;
-  max-width: 242px;
-  margin: 12px auto 0;
-  padding: 4px 6px;
+  width: 100%;
+  max-width: none;
+  margin: 10px auto 0;
+  padding: 3px 5px;
   color: var(--ink);
   background: color-mix(in srgb, var(--surface) 72%, transparent);
   border: 1px solid var(--line);
@@ -81,7 +89,7 @@ body { text-rendering: optimizeLegibility; }
 }
 body .portrait-dock a {
   flex: 1;
-  min-height: 38px;
+  min-height: 36px;
   aspect-ratio: auto;
   color: var(--ink);
   border-radius: 999px;
@@ -90,10 +98,10 @@ body .portrait-dock a:is(:hover, :focus-visible) {
   background: color-mix(in srgb, var(--ink) 8%, transparent);
   transform: translateY(-1px);
 }
-.portrait-dock svg { width: 18px; height: 18px; filter: none; }
+.portrait-dock svg { width: 17px; height: 17px; filter: none; }
 .portrait-dock a::after { color: #fff; }
 
-.portrait-dock a:nth-child(4) svg { width: 18px; height: 18px; }
+.portrait-dock a:nth-child(4) svg { width: 17px; height: 17px; }
 
 [data-theme="dark"] .portrait-frame > img {
   background:
@@ -153,7 +161,8 @@ body .portrait-dock a:is(:hover, :focus-visible) {
   font: 700 10.5px/1.55 ui-monospace, "Cascadia Code", monospace;
 }
 
-.intro-launch { width: min(196px, 100%); }
+.profile-meta { margin-top: 10px; }
+.intro-launch { width: min(176px, 100%); }
 
 /* Backdrop images: declare the full background in this root-level stylesheet so
    the browser resolves paths against the site root, not the reused assets CSS. */
@@ -599,7 +608,7 @@ details[open] > summary .details-hint svg { transform: rotate(180deg); }
 @media (max-width: 700px) {
   .cn-name { font-size: clamp(15px, 4.5vw, 18px); margin-left: 0; }
   .profile-names { align-items: baseline; }
-  .portrait-frame > img { width: clamp(190px, 55vw, 230px); }
+  .portrait-frame { width: clamp(176px, 47vw, 192px); }
   .biography p { text-wrap: pretty; }
 
   #experience .experience-item { grid-template-columns: 46px minmax(0, 1fr); gap: 13px; padding: 19px 0 22px; }
